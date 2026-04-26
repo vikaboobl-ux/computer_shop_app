@@ -1,25 +1,37 @@
+// Импортируем Flutter для создания интерфейса
 import 'package:flutter/material.dart';
+// Импортируем экран истории заказов
 import 'order_history_screen.dart';
+// Импортируем экран адресов доставки
 import 'delivery_address_screen.dart';
+// Импортируем экран настроек
 import 'settings_screen.dart';
+// Импортируем экран помощи
 import 'help_screen.dart';
+// Импортируем экран избранного
 import 'favorites_screen.dart';
 
+// Экран профиля пользователя
 class ProfileScreen extends StatelessWidget {
+  // Функция для смены темы
   final Function(bool) onThemeChanged;
   final bool isDarkTheme;
 
+  // Конструктор экрана
   const ProfileScreen({
     super.key,
     required this.onThemeChanged,
     required this.isDarkTheme,
   });
-
+  // Метод build рисует экран
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Цвет фона экрана
       backgroundColor: isDarkTheme ? const Color(0xFF0F1A1A) : const Color(0xFFF9F9F9),
+      // Верхняя панель
       appBar: AppBar(
+        // Заголовок экрана
         title: const Text(
           'ПРОФИЛЬ',
           style: TextStyle(
@@ -28,29 +40,39 @@ class ProfileScreen extends StatelessWidget {
             letterSpacing: 1,
           ),
         ),
+        // Цвет верхней панели
         backgroundColor: isDarkTheme ? const Color(0xFF1A3C34) : const Color(0xFF4CAF50),
         foregroundColor: Colors.white,
         elevation: 0,
+        // Ставим заголовок по центру
         centerTitle: true,
       ),
+      
+      // Основная часть экрана
       body: ListView(
         children: [
           // Информация о пользователе
           Container(
             padding: const EdgeInsets.all(24),
+            // Располагаем элементы вертикально
             child: Column(
               children: [
+                // Контейнер вокруг аватарки
                 Container(
+                  // Оформление рамки вокруг аватарки
                   decoration: BoxDecoration(
+                    // Делаем форму круглой
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: isDarkTheme ? const Color(0xFFBFFF00) : const Color(0xFF2E7D64),
                       width: 3,
                     ),
                   ),
+                  // Круглая аватарка пользователя
                   child: CircleAvatar(
                     radius: 45,
                     backgroundColor: isDarkTheme ? const Color(0xFF2E7D64) : const Color(0xFF4CAF50),
+                    // Иконка пользователя внутри аватарки
                     child: Icon(
                       Icons.person,
                       size: 50,
@@ -59,6 +81,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
+                // Email пользователя
                 Text(
                   'guest@example.com',
                   style: TextStyle(
@@ -67,8 +90,10 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // Кнопка редактирования профиля
                 OutlinedButton(
                   onPressed: () {},
+                  // Стиль кнопки
                   style: OutlinedButton.styleFrom(
                     foregroundColor: isDarkTheme ? const Color(0xFFBFFF00) : const Color(0xFF2E7D64),
                     side: BorderSide(
@@ -82,6 +107,7 @@ class ProfileScreen extends StatelessWidget {
                       vertical: 8,
                     ),
                   ),
+                  // Текст кнопки
                   child: const Text(
                     'РЕДАКТИРОВАТЬ',
                     style: TextStyle(
@@ -94,6 +120,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
           ),
+          // Разделительная линия
           const Divider(
             color: Color(0xFF2E7D64),
             thickness: 1,
@@ -106,6 +133,7 @@ class ProfileScreen extends StatelessWidget {
             title: 'История заказов',
             subtitle: 'Посмотреть все заказы',
             onTap: () {
+              // Открываем экран истории заказов
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -120,6 +148,7 @@ class ProfileScreen extends StatelessWidget {
             title: 'Избранное',
             subtitle: 'Сохраненные товары',
             onTap: () {
+              // Открываем экран избранного
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -136,6 +165,7 @@ class ProfileScreen extends StatelessWidget {
             title: 'Адреса доставки',
             subtitle: 'Управление адресами',
             onTap: () {
+              // Открываем экран адресов доставки
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -149,6 +179,7 @@ class ProfileScreen extends StatelessWidget {
             icon: Icons.settings_outlined,
             title: 'Настройки',
             subtitle: 'Язык, уведомления',
+            // Открываем экран настроек
             onTap: () {
               Navigator.push(
                 context,
@@ -166,6 +197,7 @@ class ProfileScreen extends StatelessWidget {
             icon: Icons.help_outline,
             title: 'Помощь',
             subtitle: 'Часто задаваемые вопросы',
+            // Открываем экран помощи
             onTap: () {
               Navigator.push(
                 context,
@@ -180,6 +212,7 @@ class ProfileScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: OutlinedButton(
+              // При нажатии показываем окно подтверждения выхода
               onPressed: () {
                 showDialog(
                   context: context,
@@ -189,11 +222,14 @@ class ProfileScreen extends StatelessWidget {
                       'Выход',
                       style: TextStyle(color: Colors.white),
                     ),
+                    // Текст вопроса
                     content: const Text(
                       'Вы уверены, что хотите выйти?',
                       style: TextStyle(color: Colors.white70),
                     ),
+                    // Кнопки в окне
                     actions: [
+                      // Кнопка отмены
                       TextButton(
                         onPressed: () => Navigator.pop(context),
                         child: Text(
@@ -203,9 +239,12 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                       // Кнопка выхода
                       TextButton(
                         onPressed: () {
+                          // Закрываем окно
                           Navigator.pop(context);
+                          // Показываем сообщение о выходе
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Вы вышли из аккаунта'),
@@ -222,6 +261,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 );
               },
+              // Стиль кнопки выхода
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.red,
                 side: const BorderSide(color: Colors.red),
@@ -230,6 +270,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
+              // Текст кнопки выхода
               child: const Text(
                 'ВЫЙТИ',
                 style: TextStyle(
@@ -241,6 +282,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 30),
+          // Текст версии приложения
           Center(
             child: Text(
               'Версия 1.0.0',
@@ -255,14 +297,15 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
-
+  // Метод создаёт один пункт меню профиля
   Widget _buildMenuItem({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required VoidCallback onTap,
+    required IconData icon,// Иконка пункта меню
+    required String title,// Название пункта меню
+    required String subtitle,// Описание под названием
+    required VoidCallback onTap, // Что делать при нажатии
   }) {
     return ListTile(
+       // Левая иконка
       leading: Container(
         width: 44,
         height: 44,
@@ -276,6 +319,7 @@ class ProfileScreen extends StatelessWidget {
           size: 24,
         ),
       ),
+      // Основной текст пункта меню
       title: Text(
         title,
         style: TextStyle(
@@ -284,6 +328,7 @@ class ProfileScreen extends StatelessWidget {
           color: isDarkTheme ? Colors.white : Colors.black87,
         ),
       ),
+      // Дополнительный текст пункта меню
       subtitle: Text(
         subtitle,
         style: TextStyle(
@@ -291,12 +336,15 @@ class ProfileScreen extends StatelessWidget {
           color: isDarkTheme ? Colors.grey[500] : Colors.grey[600],
         ),
       ),
+      // Стрелка справа
       trailing: const Icon(
         Icons.chevron_right,
         color: Colors.grey,
         size: 20,
       ),
+      // Действие при нажатии на пункт меню
       onTap: onTap,
+      // Отступы внутри пункта меню
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     );
   }
